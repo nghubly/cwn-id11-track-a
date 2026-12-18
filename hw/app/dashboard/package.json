@@ -1,0 +1,8 @@
+{
+  "name": "coolercheck-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "Live Training Dashboard timelapse capture (README ระบบหลักฐาน ขั้นที่ 4)",
+  "scripts": { "capture": "node capture.mjs" },
+  "dependencies": { "playwright": "1.66.0" }
+}

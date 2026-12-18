@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>CoolerCheck · Live Training Dashboard</title>
+<!-- 1280 × 720 · 4 ช่องตาม README "ระบบหลักฐาน" ขั้นที่ 4 · ข้อมูลจาก feed.py ผ่าน SSH tunnel
+     เปิด: file:///.../dashboard/index.html?feed=http://127.0.0.1:8090 · ภาพ Vast.ai = vast.jpg (capture.mjs เขียน) -->
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --text:#e6e8ee; --muted:#8b93a7;
+          --a:#4c9aff; --b:#f5a524; --c:#3ecf8e; --bad:#ff5c5c; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:1280px; height:720px; background:var(--bg); color:var(--text);
+               font:13px/1.35 system-ui, "Segoe UI", "Noto Sans Thai", sans-serif; overflow:hidden; }
+  header { height:40px; display:flex; align-items:center; gap:18px; padding:0 14px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; font-weight:600; margin-right:auto; }
+  header span { color:var(--muted); } header b { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+  #clock { font-size:17px; }
+  main { display:grid; grid-template:1fr 1fr / 1fr 1fr; gap:8px; padding:8px; height:680px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; min-height:0; }
+  section h2 { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; display:flex; justify-content:space-between; }
+  #vast { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#0b0d11; border-radius:6px; overflow:hidden; }
+  #vast img { max-width:100%; max-height:100%; object-fit:contain; }
+  .gpu { margin-bottom:14px; } .gpu .row { display:flex; justify-content:space-between; margin-bottom:4px; }
+  .bar { height:14px; background:#0b0d11; border-radius:4px; overflow:hidden; margin-bottom:6px; }
+  .bar i { display:block; height:100%; background:var(--a); transition:width .4s; }
+  .bar.mem i { background:var(--b); }
+  canvas { flex:1; min-height:0; width:100%; }
+  .legend { display:flex; gap:14px; color:var(--muted); font-size:12px; } .legend i { display:inline-block; width:10px; height:3px; margin-right:5px; vertical-align:middle; }
+  .ev { margin-bottom:12px; } .ev .row { display:flex; justify-content:space-between; margin-bottom:4px; }
+  .big { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .ups { color:var(--muted); font-size:12px; margin-top:2px; }
+  .err { color:var(--bad); } .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>CoolerCheck · Live Training</h1>
+  <span>nonce <b id="nonce">-</b></span>
+  <span>phase <b id="phase">-</b></span>
+  <span>evidence <b id="sha">-</b></span>
+  <span>UTC <b id="clock">--:--:--</b></span>
+</header>
+<main>
+  <section><h2><span>1 · Vast.ai Instances</span><span id="vast-age" class="muted"></span></h2>
+    <div id="vast"><span class="muted">ยังไม่มีภาพ (capture.mjs)</span></div></section>
+  <section><h2><span>2 · nvidia-smi</span><span id="gpu-age" class="muted"></span></h2><div id="gpus"><span class="muted">รอข้อมูล…</span></div></section>
+  <section><h2><span>3 · Train loss · Val loss · mAP50</span><span id="train-last" class="muted"></span></h2>
+    <div class="legend"><span><i style="background:var(--a)"></i>train loss</span><span><i style="background:var(--b)"></i>val loss</span><span><i style="background:var(--c)"></i>val mAP50 (แกนขวา)</span></div>
+    <canvas id="chart"></canvas></section>
+  <section><h2><span>4 · Eval progress</span><span id="eval-total" class="muted"></span></h2><div id="eval"></div></section>
+</main>
+<script>
+const FEED = new URLSearchParams(location.search).get('feed') || 'http://127.0.0.1:8090';
+const $ = (id) => document.getElementById(id);
+let last = 0;
+
+function tick() { $('clock').textContent = new Date().toISOString().slice(11, 19); }
+
+function drawGpus(gs) {
+  if (!gs.length) { $('gpus').innerHTML = '<span class="muted">ไม่พบ GPU (nvidia-smi)</span>'; return; }
+  $('gpus').innerHTML = gs.map(g => `<div class="gpu"><div class="row"><b>GPU ${g.index}</b><span>util ${g.util}% · ${(g.mem_used/1024).toFixed(1)} / ${(g.mem_total/1024).toFixed(1)} GiB</span></div>
+    <div class="bar"><i style="width:${g.util}%"></i></div><div class="bar mem"><i style="width:${(100*g.mem_used/g.mem_total).toFixed(1)}%"></i></div></div>`).join('');
+}
+
+function line(ctx, pts, x0, x1, y0, y1, box, color) {
+  if (pts.length < 1) return;
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+  pts.forEach(([x, y], i) => {
+    const px = box.l + (x - x0) / ((x1 - x0) || 1) * box.w, py = box.t + box.h - (y - y0) / ((y1 - y0) || 1) * box.h;
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  });
+  ctx.stroke();
+}
+
+function drawChart(train, val) {
+  const cv = $('chart'), r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const box = { l: 42, t: 8, w: r.width - 84, h: r.height - 30 };
+  ctx.strokeStyle = '#2a2f3a'; ctx.fillStyle = '#8b93a7'; ctx.font = '11px system-ui'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = box.t + box.h * i / 4; ctx.beginPath(); ctx.moveTo(box.l, y); ctx.lineTo(box.l + box.w, y); ctx.stroke(); }
+  if (!train.length && !val.length) { ctx.fillText('รอ train-log.csv…', box.l + 8, box.t + 18); return; }
+  const tr = train.filter(p => p.train_loss != null).map(p => [p.step, p.train_loss]);
+  const vl = val.filter(p => p.val_loss != null).map(p => [p.step, p.val_loss]);
+  const vm = val.filter(p => p.val_metric != null).map(p => [p.step, p.val_metric]);
+  const xs = [...tr, ...vl, ...vm].map(p => p[0]), losses = [...tr, ...vl].map(p => p[1]);
+  const x0 = Math.min(0, ...xs), x1 = Math.max(1, ...xs), l1 = Math.max(0.1, ...losses) * 1.05;
+  for (let i = 0; i <= 4; i++) {
+    const y = box.t + box.h * i / 4;
+    ctx.fillText((l1 * (1 - i / 4)).toFixed(2), 4, y + 4);
+    ctx.fillText((1 - i / 4).toFixed(2), box.l + box.w + 6, y + 4);
+  }
+  ctx.fillText(`step ${x0}–${x1}`, box.l, box.t + box.h + 18);
+  line(ctx, tr, x0, x1, 0, l1, box, '#4c9aff');
+  line(ctx, vl, x0, x1, 0, l1, box, '#f5a524');
+  line(ctx, vm, x0, x1, 0, 1, box, '#3ecf8e');
+  const lt = train[train.length - 1];
+  $('train-last').textContent = lt ? `step ${lt.step} · epoch ${lt.epoch.toFixed(2)} · loss ${lt.train_loss?.toFixed(3)}` : '';
+}
+
+function drawEval(ev) {
+  $('eval-total').textContent = `รายการทั้งหมด ${ev.total}`;
+  $('eval').innerHTML = [['baseline_predictions', 'Baseline'], ['predictions', 'Trained']].map(([k, name]) => {
+    const e = ev[k] || { done: 0, errors: 0, upstreams: {} };
+    const ups = Object.entries(e.upstreams).map(([u, n]) => `${u.replace('127.0.0.1:', '')} ${n}`).join(' · ') || '-';
+    return `<div class="ev"><div class="row"><b>${name}</b><span class="${e.errors ? 'err' : 'muted'}">errors ${e.errors}</span></div>
+      <div class="big">${e.done} / ${ev.total}</div><div class="bar"><i style="width:${(100 * e.done / (ev.total || 1)).toFixed(1)}%"></i></div>
+      <div class="ups">ต่อ upstream: ${ups}</div></div>`;
+  }).join('');
+}
+
+async function poll() {
+  try {
+    const s = await (await fetch(FEED + '/api/state', { cache: 'no-store' })).json();
+    $('nonce').textContent = s.nonce; $('phase').textContent = s.phase; $('sha').textContent = s.evidence_sha;
+    drawGpus(s.gpus); drawChart(s.train, s.val); drawEval(s.eval);
+    last = Date.now(); $('gpu-age').textContent = 'อัปเดต ' + s.utc.slice(11, 19);
+  } catch (e) {
+    $('gpu-age').textContent = 'feed ไม่ตอบ ' + Math.round((Date.now() - last) / 1000) + ' s';
+  }
+}
+
+function refreshVast() {
+  const img = new Image();
+  img.onload = () => { $('vast').replaceChildren(img); $('vast-age').textContent = 'ภาพ ' + new Date().toISOString().slice(11, 19); };
+  img.src = 'vast.jpg?t=' + Date.now();
+}
+
+tick(); poll(); refreshVast();
+setInterval(tick, 1000); setInterval(poll, 3000); setInterval(refreshVast, 20000);
+window.dashboardReady = () => poll();   // capture.mjs waits on this before each frame
+</script>
+</body>
+</html>

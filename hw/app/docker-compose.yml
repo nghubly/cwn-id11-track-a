@@ -1,0 +1,94 @@
+# CoolerCheck · โหมดจำลอง (DESIGN 7 ส่วนที่ 1) · service: web · db · nginx · mock-ai-0 · mock-ai-1
+# cd hw/app && cp .env.example .env && docker compose up -d --build → http://127.0.0.1:3430/api/health
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-local}
+    restart: unless-stopped
+    ports:
+      - "3430:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgres://${POSTGRES_USER:-coolercheck}:${POSTGRES_PASSWORD:-coolercheck}@db:5432/${POSTGRES_DB:-coolercheck}
+      UPLOAD_DIR: /data/uploads
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-11a-lkohsv}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-8}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-coolercheck}
+      POSTGRES_USER: ${POSTGRES_USER:-coolercheck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coolercheck}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      STUDENT_TAG: ${STUDENT_TAG:-hw-11a-lkohsv}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+    volumes:
+      # template → envsubst → /etc/nginx/conf.d/default.conf (log_format hw ป้าย STUDENT_TAG · API key)
+      - ./nginx/nginx.mock.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/nginx-hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      MOCK_INSTANCE: "0"
+    expose:
+      - "9000"
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      MOCK_INSTANCE: "1"
+    expose:
+      - "9000"
+
+volumes:
+  postgres_data:
+  uploads:

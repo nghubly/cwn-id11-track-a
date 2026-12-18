@@ -1,0 +1,27 @@
+# ความลับ: ห้าม commit (หัก 10 คะแนน)
+.env
+.env.*
+!.env.example
+*storage-state*.json
+*storageState*.json
+github_pat_*
+vast_api_key
+
+# weights แนบใน Release hw-final เท่านั้น
+*.pt
+
+# ข้อมูลที่ไม่ commit
+hw/hidden_eval/
+datasets/
+hw/app/logs/*.log
+
+# build
+node_modules/
+.next/
+__pycache__/
+.venv/
+test-results/
+playwright-report/
+hw/app/nginx/api_key.conf
+hw/run/
+hw/app/ai/train/_dryrun/

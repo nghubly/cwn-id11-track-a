@@ -1,0 +1,9 @@
+# เครื่องที่เช่า · image pytorch/pytorch:<รุ่น>-cuda12.x-cudnn9-runtime (torch มากับ image แล้ว ไม่ต้องลงซ้ำ)
+# apt-get install -y libgl1 libglib2.0-0 git curl nginx ffmpeg   (README: ถ้า import cv2 ล้ม)
+ultralytics>=8.3.0
+roboflow>=1.1.0
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pillow>=10.0
+pyyaml>=6.0
+matplotlib>=3.8

@@ -1,0 +1,5 @@
+# คัดลอกเป็น api_key.conf แล้วแทน <AI_API_KEY> ด้วย key จริง · api_key.conf อยู่ใน .gitignore ห้าม commit
+map $http_authorization $hw_auth_ok {
+    default                 0;
+    "Bearer <AI_API_KEY>"   1;
+}

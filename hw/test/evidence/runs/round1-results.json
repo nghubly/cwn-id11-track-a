@@ -1,0 +1,3189 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/coolercheck/app/e2e/node_modules/.bin/playwright",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "/workspace/plans/coolercheck/app/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/coolercheck/app/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/coolercheck/app/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/coolercheck/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/coolercheck/app/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/coolercheck/app/e2e",
+        "snapshotDir": "/workspace/plans/coolercheck/app/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "coolercheck.spec.ts",
+      "file": "coolercheck.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "เปิดระบบและเข้าสู่ระบบ (V1 · FR-01 · FR-11)",
+          "file": "coolercheck.spec.ts",
+          "line": 348,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-AUTH-1 · GET /api/health → 200 {\"status\":\"ok\"}",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1724,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:11.368Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-e5275b7e2a507ef7de2f",
+              "file": "coolercheck.spec.ts",
+              "line": 351,
+              "column": 3
+            },
+            {
+              "title": "TC-AUTH-2 · รหัสผิดแสดง login-error และยังอยู่ /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2004,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:13.141Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-1d874583411965f9044a",
+              "file": "coolercheck.spec.ts",
+              "line": 357,
+              "column": 3
+            },
+            {
+              "title": "TC-AUTH-3 · staff1 เข้าสู่ระบบแล้วไป /submit · build-stamp มี STUDENT_TAG และ AI_MODE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2044,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:15.149Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-8a4007f54c29e29ef74e",
+              "file": "coolercheck.spec.ts",
+              "line": 370,
+              "column": 5
+            },
+            {
+              "title": "TC-AUTH-4 · staff2 เข้าสู่ระบบแล้วไป /submit · build-stamp มี STUDENT_TAG และ AI_MODE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2111,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:17.197Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-cee6b037c2522261920e",
+              "file": "coolercheck.spec.ts",
+              "line": 370,
+              "column": 5
+            },
+            {
+              "title": "TC-AUTH-5 · reviewer1 เข้าสู่ระบบแล้วไป /results · build-stamp มี STUDENT_TAG และ AI_MODE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1980,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:19.312Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-bdf2c6ec6f9f0a54fa30",
+              "file": "coolercheck.spec.ts",
+              "line": 370,
+              "column": 5
+            },
+            {
+              "title": "TC-AUTH-6 · admin1 เข้าสู่ระบบแล้วไป /telemetry · build-stamp มี STUDENT_TAG และ AI_MODE",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1965,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:21.298Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-6959167b36e88103ed9a",
+              "file": "coolercheck.spec.ts",
+              "line": 370,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "ส่วน 2 · ค่าขอบ R1–R4 · G7 · โหมดจำลอง",
+          "file": "coolercheck.spec.ts",
+          "line": 412,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R1-1 · a3_f3_s3.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2174,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:23.266Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-eaadfffd3aa9a58b29cf",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-2 · a4_f3_s3.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2227,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:29.640Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-47af23fdbee684d10578",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-3 · a5_f3_s3.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2166,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:31.872Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-8cd6cb3af7c0c4817640",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-4 · a7_f6_s6.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:34.041Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-414c0a920799cb5f78b6",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-5 · a8_f6_s6.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2085,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:36.152Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-a06d73d23d9b4f9f074d",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-6 · a9_f6_s6.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:38.240Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-323a4129659896375ffb",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-1 · a12_f12_s0.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2110,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:40.357Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-8728ba31a3023e01741b",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-1 · a12_f12_s1.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2138,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:42.471Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-09db56ae2a2f90b0d66f",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-2 · a12_f12_s2.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2093,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:44.612Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-262cd696792fca2bc06e",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-3 · a12_f12_s3.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2068,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:46.708Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-64ec5ca7293e9a3ff229",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-4 · a12_f12_s4.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2071,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:48.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-48d5edfeb0213ad47b54",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-1 · a0_f0_s0_r4.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2151,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:50.856Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-23492dd5c49bd62bd894",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-2 · a1_f0_s0.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2078,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:53.010Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-1cdb73d81b1187aab2a7",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-3 · a1_f1_s0.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2067,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:55.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-630b8698437d15a5af62",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-4 · a20_f18_s6.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2151,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:57.161Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-ec20de6af5c7725a5605",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-5 · a20_f19_s6.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2084,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:07:59.316Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-3eef33779e9030d28147",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-6 · a20_f20_s6.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2080,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:01.403Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-5fd088bc8eedee339f78",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-1 · a0_f0_s0.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2115,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:03.485Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-20e357b81b20daf5bc45",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-2 · a30_f15_s1.jpg → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2093,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:05.602Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-6e3c56e5c549fb18e7bb",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-1 · cooler.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2105,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:07.698Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-c463f8e2da95be1d9e21",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-2 · a30_f10_s0.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2101,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:09.806Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-19a65760350625dd588a",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-5 · a2_f2_s1.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2053,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:11.910Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-a2ba692978ddee7f111a",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-3 · a5_f2_s2.jpg → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:13.967Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-d9701641c79577c6e14c",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-2 · a9_f7_s5_a.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2098,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:16.031Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-375089ccb8cf43d50a60",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-3 · a1000_f8_s8.jpg → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2110,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:18.132Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-2be52b05edcb5a3b2a82",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-4 · a4_f3_s3_thr.jpg → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2099,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:20.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-89fb36c085fd7e5de8d3",
+              "file": "coolercheck.spec.ts",
+              "line": 430,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "G1 · ขนาดชุด 1–30",
+          "file": "coolercheck.spec.ts",
+          "line": 448,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G1-1 · 0 ภาพ → ปฏิเสธ · submit-error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2674,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:22.348Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-180f7494be5962bbde0e",
+              "file": "coolercheck.spec.ts",
+              "line": 451,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-2 · 1 ภาพ → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3801,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:25.026Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-87692b3b41a8e71f3775",
+              "file": "coolercheck.spec.ts",
+              "line": 463,
+              "column": 5
+            },
+            {
+              "title": "TC-G1-3 · 29 ภาพ → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:28.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-6c365f2d71d642250632",
+              "file": "coolercheck.spec.ts",
+              "line": 463,
+              "column": 5
+            },
+            {
+              "title": "TC-G1-4 · 30 ภาพ → รับ · สถานะสุดท้ายครบภายใน 60 วินาที",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5993,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:34.827Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-82e17fb87fc0ef46b59d",
+              "file": "coolercheck.spec.ts",
+              "line": 472,
+              "column": 3
+            },
+            {
+              "title": "TC-G1-5 · 31 ภาพ → ปฏิเสธทั้งชุด · ไม่มีแถวใหม่",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2669,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:40.822Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-08e68d464198774d7f89",
+              "file": "coolercheck.spec.ts",
+              "line": 482,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G2 · ชนิด (magic bytes) และขนาด ≤ 5,242,880 ไบต์",
+          "file": "coolercheck.spec.ts",
+          "line": 494,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G2-1 · a8_f8_s8_m1.jpg (5242879 ไบต์) → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4225,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:43.495Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-1e515e597b97e7a73a1b",
+              "file": "coolercheck.spec.ts",
+              "line": 501,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-2 · a8_f8_s8_eq.jpg (5242880 ไบต์) → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4295,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:47.723Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-9b1bd265aa076cfdfbe8",
+              "file": "coolercheck.spec.ts",
+              "line": 501,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-3 · a8_f8_s8_p1.jpg (5,242,881) + ไฟล์ดี 2 → ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:52.022Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-2821f8b9ce4f5be15c2f",
+              "file": "coolercheck.spec.ts",
+              "line": 512,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-4 · a8_f8_s8.png → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3803,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:55.184Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-f8b7c217d7ee18ce8292",
+              "file": "coolercheck.spec.ts",
+              "line": 522,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-5 · a8_f8_s8.gif → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2660,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:08:58.990Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-330e539eb984edbefee7",
+              "file": "coolercheck.spec.ts",
+              "line": 534,
+              "column": 5
+            },
+            {
+              "title": "TC-G2-6 · fake.jpg → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2696,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:01.653Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-10f2f9a9a88157b26dd6",
+              "file": "coolercheck.spec.ts",
+              "line": 534,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "G3 · ชุดด่วน (submit-urgent) ไม่เกิน 5 ภาพ",
+          "file": "coolercheck.spec.ts",
+          "line": 547,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G3-1 · ด่วน 4 ภาพ → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3769,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:04.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-b029661687870b0f40ad",
+              "file": "coolercheck.spec.ts",
+              "line": 556,
+              "column": 5
+            },
+            {
+              "title": "TC-G3-2 · ด่วน 5 ภาพ → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3869,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:08.124Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-2d4bc0a8e91b889679ba",
+              "file": "coolercheck.spec.ts",
+              "line": 556,
+              "column": 5
+            },
+            {
+              "title": "TC-G3-3 · ด่วน 6 ภาพ → ปฏิเสธทั้งชุด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2719,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:11.996Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-df87cd3ffaaf638d3dd0",
+              "file": "coolercheck.spec.ts",
+              "line": 556,
+              "column": 5
+            },
+            {
+              "title": "TC-G3-4 · ไม่ติ๊กด่วน 6 ภาพ → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:14.719Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-87ae27ad67fed881dc1b",
+              "file": "coolercheck.spec.ts",
+              "line": 556,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "G4 · ลำดับ 4 : 1 ตาม data-seq",
+          "file": "coolercheck.spec.ts",
+          "line": 575,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G4-1 · ปกติ 10 + ด่วน 5 (staff2) + ด่วน 5 (staff1) → U U U U N U U U U N U U N×8",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:18.508Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-55b26c5633c1fa378852",
+              "file": "coolercheck.spec.ts",
+              "line": 585,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-2 · ด่วน 5 + 5 อย่างเดียว → seq 1–10 ติดกัน",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5123,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:26.349Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-e03db461706e52b86e3a",
+              "file": "coolercheck.spec.ts",
+              "line": 613,
+              "column": 3
+            },
+            {
+              "title": "TC-G4-3 · ปกติ 3 ภาพในชุดเดียว → seq 1–3 ตามลำดับไฟล์",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3944,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:31.478Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-a580c81c62440fe52c84",
+              "file": "coolercheck.spec.ts",
+              "line": 628,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G5 · ลองซ้ำไม่เกิน 3 ครั้ง",
+          "file": "coolercheck.spec.ts",
+          "line": 644,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G5-1 · fail2 → OK/3 · poison → ERROR/3 · ปกติ → OK/1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:35.425Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-c8397aac0d36a9668dc1",
+              "file": "coolercheck.spec.ts",
+              "line": 647,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-4 · poison แล้วส่งภาพเดิมใหม่ชื่อ a8_f8_s8.jpg → ใหม่ OK · เก่ายัง ERROR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7768,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:41.387Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-f2aabcc18baf5b130e0f",
+              "file": "coolercheck.spec.ts",
+              "line": 659,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G6 · เพดานคิวปกติ 200 · 429 + Retry-After",
+          "file": "coolercheck.spec.ts",
+          "line": 675,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G6-1 · P = 170 ส่งปกติ 29 (P + n = 199) → 201",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:49.159Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-e4ac7133ee4cfe698e41",
+              "file": "coolercheck.spec.ts",
+              "line": 698,
+              "column": 5
+            },
+            {
+              "title": "TC-G6-2 · P = 170 ส่งปกติ 30 (P + n = 200) → 201",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3935,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:09:53.123Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-6adddc55a985a34930d9",
+              "file": "coolercheck.spec.ts",
+              "line": 698,
+              "column": 5
+            },
+            {
+              "title": "TC-G6-3 · TC-G6-4 · TC-G6-5 · TC-G6-7 · TC-G6-8 · P = 200",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "TC-G6-3 · ปกติ 1 (P + n = 201) → 429 Retry-After 60",
+                          "duration": 704
+                        },
+                        {
+                          "title": "TC-G6-4 · ปกติ 8 (P + n = 208) → 429 Retry-After 60",
+                          "duration": 699
+                        },
+                        {
+                          "title": "TC-G6-5 · ปกติ 9 (P + n = 209) → 429 Retry-After 120",
+                          "duration": 698
+                        },
+                        {
+                          "title": "TC-G6-7 · ด่วน 5 ขณะ P = 200 → 201 (ด่วนไม่นับ)",
+                          "duration": 729
+                        },
+                        {
+                          "title": "TC-G6-8 · P = 200 + ด่วนค้าง 5 · ปกติ 1 → 429 Retry-After 60",
+                          "duration": 701
+                        }
+                      ],
+                      "startTime": "2026-12-15T09:09:57.062Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-9b72893241128f1cc1b7",
+              "file": "coolercheck.spec.ts",
+              "line": 708,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-6 · P = 190 ส่งปกติ 27 (217) → 429 Retry-After 180",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3604,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:10:03.907Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-98f662e4c2dfd7a09919",
+              "file": "coolercheck.spec.ts",
+              "line": 743,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G8 · แก้ผล (reviewer1 แก้ a8_f8_s8.jpg จาก OK เป็น WARN)",
+          "file": "coolercheck.spec.ts",
+          "line": 757,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G8-1 · เหตุผล \"นับผิด123\" (9 code point) → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20380,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:10:07.515Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-3569f9d333446edfcbc1",
+              "file": "coolercheck.spec.ts",
+              "line": 773,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-2 · เหตุผล \"นับผิด1234\" (10 code point) → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4484,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:10:27.899Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-f1a5a50a45152c047c61",
+              "file": "coolercheck.spec.ts",
+              "line": 773,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-3 · เหตุผล \"นับผิด12345\" (11 code point) → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4412,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:10:32.387Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-f989bf30e799b43a3c40",
+              "file": "coolercheck.spec.ts",
+              "line": 773,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-4 · เหตุผล \"   abcdefghi   \" (9 code point) → ปฏิเสธ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20291,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:10:36.801Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-298ec12db0c22ccb0311",
+              "file": "coolercheck.spec.ts",
+              "line": 773,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-6 · เหตุผล \"นับผิดไปนิ\" (10 code point) → รับ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4473,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:10:57.096Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-aaffc17adc3f1a2aac8e",
+              "file": "coolercheck.spec.ts",
+              "line": 773,
+              "column": 5
+            },
+            {
+              "title": "TC-G8-5 · staff1 / admin1 ไม่เห็น override-open · POST override → 403",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5160,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:01.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-c86972691aad39600de4",
+              "file": "coolercheck.spec.ts",
+              "line": 794,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G9 · G10 · อัตราปกติและสีแดง (U1 วันเดียวกัน)",
+          "file": "coolercheck.spec.ts",
+          "line": 848,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G9-1 · OK 0 WARN 0 ALERT 0 INVALID 2 ERROR 1 → NA · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:06.736Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-38f3b8841a44dbe322f0",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-2 · OK 7 WARN 2 ALERT 1 INVALID 2 ERROR 1 → 70.0 · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6552,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:13.100Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-d6c9e2e7ce1ceb5503a1",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-3 · OK 2 WARN 1 ALERT 0 INVALID 0 ERROR 0 → 66.7 · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4321,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:19.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-23f1c07ae313db8fb108",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-4 · OK 1 WARN 15 ALERT 0 INVALID 0 ERROR 0 → 6.3 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4337,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:23.981Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-d99cd6a9ee1bce4ecf55",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-1 · OK 85 WARN 57 ALERT 0 INVALID 0 ERROR 0 → 59.9 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8859,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:28.321Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-7b58f0c617f4e7f55d08",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-2 · OK 3 WARN 2 ALERT 0 INVALID 0 ERROR 0 → 60.0 · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4177,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:37.182Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-e2ca0de1555d3e2fe558",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G10-3 · OK 83 WARN 55 ALERT 0 INVALID 0 ERROR 0 → 60.1 · none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8851,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:41.362Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-98feb41c55137fa17d47",
+              "file": "coolercheck.spec.ts",
+              "line": 862,
+              "column": 5
+            },
+            {
+              "title": "TC-G9-5 · ข้อมูลแบบ G10-2 แล้ว reviewer1 แก้ OK 1 รายการเป็น WARN → 40.0 · red",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4650,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:50.217Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-66c72b7e3af8a28854ba",
+              "file": "coolercheck.spec.ts",
+              "line": 870,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G11 · CSV",
+          "file": "coolercheck.spec.ts",
+          "line": 884,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G11-1 · หลังข้อมูลแบบ G9-2 ใน U1 · U2 ไม่มีรายการ → CSV 9 คอลัมน์ตรงกับ report-row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6327,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:11:54.871Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-0091798608ddec76ec20",
+              "file": "coolercheck.spec.ts",
+              "line": 887,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "G12 · สิทธิ์ (หน้าและ API)",
+          "file": "coolercheck.spec.ts",
+          "line": 923,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G12-1 · staff2 ไม่เห็นแถว U1 หลัง staff1 ส่ง 3 ภาพ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:01.201Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-f6b1a38215daaaf568ef",
+              "file": "coolercheck.spec.ts",
+              "line": 926,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-2 · reviewer1 เห็นทั้ง U1 และ U2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4764,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:05.868Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-f72fd57e19c22566a145",
+              "file": "coolercheck.spec.ts",
+              "line": 937,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-3 · admin1 เปิด /submit · POST /api/batches · POST override · /report → 403 หรือ /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4884,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:10.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-7e479f766f700c0ef653",
+              "file": "coolercheck.spec.ts",
+              "line": 948,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-4 · staff1 เปิด /telemetry · /report → 403 หรือ /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2068,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:15.523Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-31fc347a9c5afdc251e4",
+              "file": "coolercheck.spec.ts",
+              "line": 972,
+              "column": 3
+            },
+            {
+              "title": "TC-G12-5 · ยังไม่เข้าสู่ระบบ: /results → /login · GET /api/items → 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1854,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:17.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-bc4fa7cbf9b64a2f2b80",
+              "file": "coolercheck.spec.ts",
+              "line": 982,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NGINX จำลอง · least_conn · failover · API key",
+          "file": "coolercheck.spec.ts",
+          "line": 994,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-NGX-1 · ส่ง 30 ภาพ → upstream-row 2 แถว data-count > 0 · ล็อกมี 2 upstream และป้าย hw-11a-",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:19.451Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-12e855cfa49befef13cd",
+              "file": "coolercheck.spec.ts",
+              "line": 997,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-4 · data-request-id ตรงกับคอลัมน์แรกของล็อกแบบ 1 : 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3895,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:26.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-b83d07797991cc4abb89",
+              "file": "coolercheck.spec.ts",
+              "line": 1028,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-2 · หยุด mock-ai-1 → รอ 10 วินาที → ส่ง 20 ภาพ → ครบไม่มี ERROR · mock-ai-1 down",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20074,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:29.928Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-10cfd7c0a8208b6eafd1",
+              "file": "coolercheck.spec.ts",
+              "line": 1050,
+              "column": 3
+            },
+            {
+              "title": "TC-NGX-3 · POST http://nginx:8080/v1/detect ไม่มี Authorization → 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:50.005Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-df90196405e5864148a8",
+              "file": "coolercheck.spec.ts",
+              "line": 1087,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "จาก Exploratory (CH-1 · CH-3)",
+          "file": "coolercheck.spec.ts",
+          "line": 1105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-UX-1 · dblclick ปุ่มส่ง 1 ไฟล์ → ได้ 1 แถว",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5216,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:52.103Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-fdba16f9ff66759a401f",
+              "file": "coolercheck.spec.ts",
+              "line": 1108,
+              "column": 3
+            },
+            {
+              "title": "TC-UX-2 · เปลี่ยน report-date เป็นเมื่อวานแล้วส่งออก CSV ทันที → CSV เป็นวันที่ในช่อง",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4257,
+                      "error": {
+                        "message": "Error: CSV ควรเป็นวันที่ 2026-12-14 ที่แสดงในช่อง\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Set {\u001b[22m\n\u001b[32m-   \"2026-12-14\",\u001b[39m\n\u001b[31m+   \"2026-12-15\",\u001b[39m\n\u001b[2m  }\u001b[22m",
+                        "stack": "Error: CSV ควรเป็นวันที่ 2026-12-14 ที่แสดงในช่อง\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Set {\u001b[22m\n\u001b[32m-   \"2026-12-14\",\u001b[39m\n\u001b[31m+   \"2026-12-15\",\u001b[39m\n\u001b[2m  }\u001b[22m\n    at /workspace/plans/coolercheck/app/e2e/coolercheck.spec.ts:1132:76",
+                        "location": {
+                          "file": "/workspace/plans/coolercheck/app/e2e/coolercheck.spec.ts",
+                          "column": 76,
+                          "line": 1132
+                        },
+                        "snippet": "  1130 |     const dates = csv.split(/\\r?\\n/).slice(1).filter(Boolean).map((l) => l.split(',')[0]);\n  1131 |     expect(dates.length).toBe(2);\n> 1132 |     expect(new Set(dates), `CSV ควรเป็นวันที่ ${yesterday} ที่แสดงในช่อง`).toEqual(new Set([yesterday]));\n       |                                                                            ^\n  1133 |   });\n  1134 |\n  1135 |   test('TC-G11-2 · /api/report.csv?date=abc → ไม่ล่ม · หัว 9 คอลัมน์ · วันที่ตรงกับที่หน้าเว็บใช้', async ({ browser }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/plans/coolercheck/app/e2e/coolercheck.spec.ts",
+                            "column": 76,
+                            "line": 1132
+                          },
+                          "message": "Error: CSV ควรเป็นวันที่ 2026-12-14 ที่แสดงในช่อง\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Set {\u001b[22m\n\u001b[32m-   \"2026-12-14\",\u001b[39m\n\u001b[31m+   \"2026-12-15\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\n  1130 |     const dates = csv.split(/\\r?\\n/).slice(1).filter(Boolean).map((l) => l.split(',')[0]);\n  1131 |     expect(dates.length).toBe(2);\n> 1132 |     expect(new Set(dates), `CSV ควรเป็นวันที่ ${yesterday} ที่แสดงในช่อง`).toEqual(new Set([yesterday]));\n       |                                                                            ^\n  1133 |   });\n  1134 |\n  1135 |   test('TC-G11-2 · /api/report.csv?date=abc → ไม่ล่ม · หัว 9 คอลัมน์ · วันที่ตรงกับที่หน้าเว็บใช้', async ({ browser }) => {\n    at /workspace/plans/coolercheck/app/e2e/coolercheck.spec.ts:1132:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:12:57.325Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/plans/coolercheck/app/e2e/test-results/coolercheck-จาก-Explorator-52308-ันที-→-CSV-เป็นวันที่ในช่อง/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/workspace/plans/coolercheck/app/e2e/test-results/coolercheck-จาก-Explorator-52308-ันที-→-CSV-เป็นวันที่ในช่อง/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/plans/coolercheck/app/e2e/coolercheck.spec.ts",
+                        "column": 76,
+                        "line": 1132
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-e98defa87ceba8980b77",
+              "file": "coolercheck.spec.ts",
+              "line": 1118,
+              "column": 3
+            },
+            {
+              "title": "TC-G11-2 · /api/report.csv?date=abc → ไม่ล่ม · หัว 9 คอลัมน์ · วันที่ตรงกับที่หน้าเว็บใช้",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:13:02.178Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-9b9e2c49215bdd41def0",
+              "file": "coolercheck.spec.ts",
+              "line": 1135,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Live Training Dashboard (FR-14 · FR-15 · FR-16)",
+          "file": "coolercheck.spec.ts",
+          "line": 1150,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-DASH-1 · ล็อก train.py --dry-run → 4 ช่อง · กราฟ loss · nonce · phase · นาฬิกา UTC",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3407,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:13:04.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-73501abd7488755cdc44",
+              "file": "coolercheck.spec.ts",
+              "line": 1196,
+              "column": 3
+            },
+            {
+              "title": "TC-DASH-2 · predictions.jsonl 3 บรรทัด (error 1 · 2 upstream) → ช่อง eval แสดงถูก",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T09:13:08.123Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f717d5e6336d9f6c659-805f32a64db4ad48c732",
+              "file": "coolercheck.spec.ts",
+              "line": 1213,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T09:07:11.060Z",
+    "duration": 360512.34,
+    "expected": 84,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
