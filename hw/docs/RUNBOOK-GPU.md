@@ -39,7 +39,7 @@
    pip install imageio-ffmpeg        # ffmpeg ของ GIF และ MP4 (หรือมี ffmpeg ใน PATH / ตั้ง FFMPEG)
    ```
 5. เติมเงิน Vast.ai · เลือก offer 2 GPU (ดู `dph_total` + ค่า disk) · เตรียม `ROBOFLOW_API_KEY` · สุ่ม `AI_API_KEY` ใหม่สำหรับวันนั้น
-6. แตกชุดลับไว้**นอก repo** ด้วย (ฉาก e2e ใช้หา `ORDER` · ฉาก load/failover ใช้เป็นรูปที่เว็บส่ง เพราะแทร็ก A ไม่มีไฟล์รูป fixture): `Expand-Archive <t0_kit>\hidden_eval\<zip ของโจทย์ 10> -DestinationPath $HOME\hw-hidden` → `$HOME\hw-hidden\hidden_eval\manifest.csv`
+6. แตกชุดลับไว้**นอก repo** ด้วย (ฉาก e2e ใช้หา `ORDER` · ฉาก load/failover ใช้เป็นรูปที่เว็บส่ง เพราะแทร็ก A ไม่มีไฟล์รูป fixture): `Expand-Archive <t0_kit>\hidden_eval\<zip ของโจทย์ 10> -DestinationPath $HOME\hw-hidden-a` (แยกจากแทร็ก B ที่ใช้ `hw-hidden-b`) → `$HOME\hw-hidden-a\hidden_eval\manifest.csv`
 
 ## 1 · เปิดเครื่อง + recorder (ขั้นที่ 2)
 
@@ -114,7 +114,7 @@ docker compose up -d --build        # mock-ai/nginx ในเครื่อง�
 
 ```powershell
 cd hw/app/e2e
-node gpu-scenes.mjs e2e --hidden $HOME\hw-hidden\hidden_eval --ssh root@<host> --ssh-port <port>
+node gpu-scenes.mjs e2e --hidden $HOME\hw-hidden-a\hidden_eval --ssh root@<host> --ssh-port <port>
 ```
 
 สคริปต์หา 10 รายการแรกของ `ORDER` (`sha256("lkohsvbv7q6s:" + id)`) · ส่งผ่านหน้า `/submit` · อัด `evidence/gif/gpu-e2e.gif` (เห็น `build-stamp` + `/telemetry` 8 แถว `up` ทั้ง 2 กลุ่ม) · พิมพ์ตาราง `request_id` แล้วตรวจกับ `nginx_access.log` บนเครื่องเช่าผ่าน ssh → คัดลอกไปเติม `results/deploy/E2E.md`
@@ -128,7 +128,7 @@ bash ~/hw/app/ai/rent.sh load           # c1 → c2 → c3 · summary.json · �
 ระหว่าง c3 (เครื่องเรา):
 
 ```powershell
-cd hw/app/e2e; node gpu-scenes.mjs load --hidden $HOME\hw-hidden\hidden_eval   # เว็บส่งงานเอง 10 วินาที แล้วอัด /telemetry 20 วินาที → gpu-load.gif
+cd hw/app/e2e; node gpu-scenes.mjs load --hidden $HOME\hw-hidden-a\hidden_eval   # เว็บส่งงานเอง 10 วินาที แล้วอัด /telemetry 20 วินาที → gpu-load.gif
 ```
 
 **หน้า `/telemetry` นับเฉพาะคำขอที่เว็บส่งเอง** (DESIGN 6.5) สคริปต์จึงป้อนงานผ่านเว็บ · ผ่านเมื่อผลรวมตัวนับของทั้ง 81xx และ 82xx โตขึ้น
@@ -136,7 +136,7 @@ cd hw/app/e2e; node gpu-scenes.mjs load --hidden $HOME\hw-hidden\hidden_eval   #
 failover: **อย่ารัน `rent.sh failover` เอง** · สคริปต์สั่งผ่าน ssh ให้ (`source ~/hw/env.sh && bash ~/hw/app/ai/rent.sh failover`) เพื่อรู้วินาทีที่ 0 จากบรรทัด `t0=` ของ loadgen
 
 ```powershell
-cd hw/app/e2e; node gpu-scenes.mjs failover --hidden $HOME\hw-hidden\hidden_eval --ssh root@<host> --ssh-port <port>
+cd hw/app/e2e; node gpu-scenes.mjs failover --hidden $HOME\hw-hidden-a\hidden_eval --ssh root@<host> --ssh-port <port>
 ```
 
 1. เว็บส่งงานต่อเนื่อง (คิว 40–70 รายการ) · NGINX แยก pool ของเว็บ (`yolo_web`) จาก loadgen (`yolo`) → เว็บลองทุก 82xx เองหลังหยุด
