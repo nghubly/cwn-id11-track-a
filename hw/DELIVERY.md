@@ -63,8 +63,8 @@
 |---|---|---|
 | ระยะ M (เทรน · M3) · C (C1–C4) · E1 ค่าใช้จ่าย · E2 teardown | ยังไม่ได้รัน (ต้องเช่าเครื่อง) | [docs/RUNBOOK-GPU.md](docs/RUNBOOK-GPU.md) ส่วน 0–7 · สคริปต์ `ai/rent.sh` ซ้อมทั้งสายกับข้อมูลสังเคราะห์แล้ว |
 | GIF ฉาก GPU · `vast_backcheck.mp4` | สคริปต์พร้อม · ซ้อมกับ mock 8 พอร์ตผ่าน | `e2e/gpu-scenes.mjs` ตรวจภาพเอง (82xx `down` ครบภายในวินาทีที่ 45) · `dashboard/backcheck.mjs --dry-run` เบลอครบ 14/14 จุดตรวจ · ความเสี่ยงที่แก้แล้วดู RUNBOOK ส่วนที่ 7 |
-| GitHub repo + branch `evidence-live` | ยังไม่สร้าง | ต้องมีก่อนเช่าเครื่อง (recorder push ระหว่างรัน) |
-| ชื่อ · รหัสพนักงานในเอกสารส่งงาน | ยังไม่เติม | ผู้สอบเติมเอง |
+| GitHub repo + branch `evidence-live` | ✅ สร้างและ push แล้ว (2026-12-18) | [github.com/nghubly/cwn-id11-track-a](https://github.com/nghubly/cwn-id11-track-a) · `evidence-live` มี `evidence/live/TAG` |
+| ชื่อ · รหัสพนักงานในเอกสารส่งงาน | ✅ เติมแล้ว | README.md · submission.json |
 | ข้อเสนอเพิ่ม TC-G4-4 (ตรวจแบบคุณสมบัติ) | ข้อเสนอจาก BUG-HUNT | ไม่กระทบ Exit Criteria |
 
 ไม่มี Test Case ที่ไม่ผ่านค้างในรอบสุดท้าย

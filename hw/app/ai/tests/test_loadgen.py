@@ -81,15 +81,28 @@ def test_next_run_counts_existing_runs():
 def test_failover_windows_and_in_flight_rule():
     stop = T0 + 30.5
     tl = {"t0_utc": sm.iso_utc(T0), "stop_utc": sm.iso_utc(stop), "n_users": 4}
-    raw = [rec("failover", start_s=5, error="http_502"),                    # [0,30)
-           rec("failover", start_s=29, lat_ms=3000, error="http_502"),      # in flight at stop → [30,40)
-           rec("failover", start_s=29.9, error="timeout"),                 # no t_end, in flight → [30,40)
-           rec("failover", start_s=35, error="http_502"),                   # [30,40)
-           rec("failover", start_s=41, error="http_502"),                   # [40,90) → fail
-           rec("failover", start_s=50)]                                     # success, ignored
+    raw = [rec("failover", 4, start_s=5, error="http_502"),                    # [0,30)
+           rec("failover", 4, start_s=29, lat_ms=3000, error="http_502"),      # in flight at stop → [30,40)
+           rec("failover", 4, start_s=29.9, error="timeout"),                 # no t_end, in flight → [30,40)
+           rec("failover", 4, start_s=35, error="http_502"),                   # [30,40)
+           rec("failover", 4, start_s=41, error="http_502"),                   # [40,90) → fail
+           rec("failover", 4, start_s=50)]                                     # success, ignored
     out = sm.failover_summary(raw, tl)
     assert (out["errors_0_30"], out["errors_30_40"], out["errors_40_90"]) == (1, 3, 1)
     assert out["pass"] is False and out["n_users"] == 4
+
+
+def test_failover_rerun_never_replaces_the_first_run(tmp_path):
+    """README: hw_checker uses the first run → run 1 keeps failover_timeline.json and the summary."""
+    main = tmp_path / "failover_timeline.json"
+    assert loadgen.timeline_path(main, T0) == main
+    main.write_text("{}", encoding="utf-8")
+    again = loadgen.timeline_path(main, T0 + 600)
+    assert again != main and again.name.startswith("failover_timeline.rerun-") and again.suffix == ".json"
+    tl = {"t0_utc": sm.iso_utc(T0), "stop_utc": sm.iso_utc(T0 + 30), "n_users": 4, "run": 1}
+    raw = [rec("failover", 4, run=1, start_s=50),
+           rec("failover", 4, run=2, start_s=50, error="http_502")]       # the re-run's late error
+    assert sm.failover_summary(raw, tl)["pass"] is True
 
 
 def test_failover_users_formula():

@@ -53,7 +53,13 @@ def test_prepare_data_writes_split_card_yaml(tmp_path):
     card = (res / "train" / "DATA-CARD.md").read_text(encoding="utf-8")
     # val: cola 1+2+3=6 · fanta 0+1+2=3 · sprite 6 · total 15 (class 'other' ignored)
     assert "| val | 3 | 6 | 3 | 6 | 15 | 5.0 | 7 |" in card
-    assert (res / "train" / "data.yaml").read_text() == data.read_text()
+    # rent.sh trains from results/train/data.yaml: it must find every image from ITS folder, never the test split
+    import yaml
+    from train import prepare_data_yaml
+    copied = res / "train" / "data.yaml"
+    assert "test" not in yaml.safe_load(copied.read_text(encoding="utf-8"))
+    again = prepare_data_yaml(copied, tmp_path / "work2", strict_counts=False)
+    assert (len(again["train_imgs"]), len(again["val_imgs"])) == (4, 3)
 
 
 def test_prepare_data_k6_pass_and_fail(tmp_path):

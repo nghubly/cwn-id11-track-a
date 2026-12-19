@@ -7,10 +7,11 @@
 // Every 20 s: (1) screenshot cloud.vast.ai/instances with OUR storage state after blurring e-mail, balance and
 // API keys → vast.jpg (panel 1) · (2) screenshot index.html (1280 × 720, JPEG q70) → frames/<phase>_0001.jpg …
 // · (3) scp the frame to the rented machine right away (README: a frame that arrives > 60 s late is out of chain).
-// Stop with Ctrl+C. --frames N stops after N frames (rehearsal).
+// K15: frames are taken only while ~/hw/PHASE (feed /api/state) equals --phase. Start it any time before the
+// phase: it waits; it exits by itself once PHASE moves on. Ctrl+C also stops. --frames N stops after N frames.
 import { chromium } from 'playwright';
 import { execFile } from 'node:child_process';
-import { mkdirSync, statSync, existsSync } from 'node:fs';
+import { mkdirSync, statSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
@@ -30,7 +31,8 @@ const { values: o } = parseArgs({ options: {
 } });
 if (!['train', 'eval'].includes(o.phase)) throw new Error('--phase must be train or eval');
 
-const MAX_BYTES = 150 * 1024;                             // README cap per frame
+const MAX_BYTES = 100 * 1024;   // README: 150 KB per frame AND 30 MB for all (~180 train + ~90 eval) → 100 KB
+const TOTAL_MAX = 30 * 1024 * 1024;
 // Hide what README says to blur before EVERY Vast.ai capture: e-mail, account balance, API keys.
 // Hourly prices ("$0.45/hr") stay readable: they are part of the evidence.
 const BLUR_JS = () => {
@@ -61,12 +63,24 @@ async function shotVast(vast) {
 async function shotDashboard(page, file) {
   await page.evaluate(() => window.dashboardReady && window.dashboardReady());
   await page.waitForTimeout(800);
-  for (const quality of [70, 60, 50]) {                       // stay under the 150 KB cap
+  let quality;
+  for (quality of [70, 60, 50, 40]) {                         // stay under MAX_BYTES
     await page.screenshot({ path: file, type: 'jpeg', quality });
-    if (statSync(file).size <= MAX_BYTES) return quality;
+    if (statSync(file).size <= MAX_BYTES) break;
   }
-  return 50;
+  return quality;
 }
+
+// ~/hw/PHASE on the GPU machine, through feed.py (null = feed not up yet / tunnel down)
+async function remotePhase() {
+  try {
+    const r = await fetch(new URL('/api/state', o.feed), { signal: AbortSignal.timeout(3000) });
+    return r.ok ? String((await r.json()).phase ?? '').trim() || null : null;
+  } catch { return null; }
+}
+
+const framesTotal = () => readdirSync(o.out).filter((f) => /^(train|eval)_\d{4}\.jpg$/.test(f))
+  .reduce((s, f) => s + statSync(join(o.out, f)).size, 0);
 
 mkdirSync(o.out, { recursive: true });
 const browser = await chromium.launch();
@@ -79,8 +93,14 @@ const vast = o['vast-state'] && existsSync(o['vast-state'])
   : null;
 
 const every = Number(o.every) * 1000, limit = Number(o.frames);
+for (let ph = await remotePhase(); ph !== o.phase; ph = await remotePhase()) {
+  console.log(`${new Date().toISOString()} waiting for PHASE=${o.phase} (now: ${ph || 'feed unreachable'})`);
+  await new Promise((r) => setTimeout(r, 5000));
+}
 for (let n = Number(o.start), taken = 0; limit === 0 || taken < limit; n++, taken++) {
   const t0 = Date.now();
+  const ph = await remotePhase();                             // null (tunnel blip) keeps going
+  if (ph && ph !== o.phase) { console.log(`PHASE moved on to "${ph}" - ${o.phase} timelapse done`); break; }
   await shotVast(vast);
   await page.reload();
   const file = join(o.out, `${o.phase}_${String(n).padStart(4, '0')}.jpg`);
@@ -91,6 +111,7 @@ for (let n = Number(o.start), taken = 0; limit === 0 || taken < limit; n++, take
     catch (e) { sent = ' · scp FAILED ' + e.message.split('\n')[0]; }
   }
   console.log(`${new Date().toISOString()} ${file} ${statSync(file).size} B q${q}${sent}`);
+  if (framesTotal() > TOTAL_MAX) console.error('warning: timelapse frames pass the README total of 30 MB');
   if (limit && taken + 1 >= limit) break;
   await new Promise((r) => setTimeout(r, Math.max(0, every - (Date.now() - t0))));
 }

@@ -74,7 +74,7 @@ bash ~/hw/app/ai/rent.sh check          # ต้องได้ cuda True gpus 2
 bash ~/hw/app/ai/rent.sh setup          # split.json · DATA-CARD.md · data.yaml · K6
 ```
 
-เครื่องเรา (ก่อนสั่ง train): เปิด tunnel แล้วเริ่มจับภาพ timelapse
+เครื่องเรา (ก่อนสั่ง train): เปิด tunnel แล้วเปิด capture ไว้ · capture **รอ** จน feed `/api/state` บอก PHASE = `train` (feed เริ่มใน `rent.sh train`) จึงจับภาพแรก และหยุดเองเมื่อ PHASE เปลี่ยน (K15 ภาพทุกภาพต้องอยู่ในช่วง) · ภาพละ ≤ 100 KB ให้ภาพทั้งหมดรวม ≤ 30 MB
 
 ```powershell
 ssh -N -L 8090:127.0.0.1:8090 -L 18080:127.0.0.1:8080 root@<host> -p <port>
@@ -82,21 +82,22 @@ cd hw/app/dashboard
 node capture.mjs --phase train --vast-state ..\..\..\..\vast-state.json --scp "root@<host>:~/evidence/evidence/live/timelapse/frames/" --scp-port <port>
 ```
 
-```bash
-bash ~/hw/app/ai/rent.sh train          # ≤ 60 นาที · baseline.pt หลัง epoch 3 · best.pt · conf_threshold จาก val
-```
-
-ระหว่างเทรน: ตรวจ `vast.jpg` ภาพแรกว่าเบลออีเมล ยอดเงิน และ API key ครบ · หลังเทรนหยุด `capture.mjs` (Ctrl+C)
-
-## 3 · eval (M3 · C2)
+เครื่องเรา หน้าต่างที่ 2 (เปิดพร้อมกันได้เลย · รอจน PHASE = `eval` เอง):
 
 ```powershell
+cd hw/app/dashboard
 node capture.mjs --phase eval --vast-state ..\..\..\..\vast-state.json --scp "root@<host>:~/evidence/evidence/live/timelapse/frames/" --scp-port <port>
 ```
 
+## 2–3 · train → eval (M2 · M3 · C2) ในคำสั่งเดียว
+
 ```bash
-bash ~/hw/app/ai/rent.sh eval           # val × baseline/trained → val_predictions.jsonl · ชุดลับ × 2 → predictions.jsonl
+bash ~/hw/app/ai/rent.sh train && bash ~/hw/app/ai/rent.sh eval
+# train ≤ 60 นาที · baseline.pt หลัง epoch 3 · best.pt · conf_threshold จาก val · จบแล้วเขียน PHASE=eval ทันที (K5)
+# eval ต่อทันทีไม่มีช่วงว่าง (K4: GPU ทำงานตลอดช่วง eval) · val × baseline/trained → val_predictions.jsonl · ชุดลับ × 2 → predictions.jsonl
 ```
+
+ระหว่างเทรน: ตรวจ `vast.jpg` ภาพแรกว่าเบลออีเมล ยอดเงิน และ API key ครบ · หลังเทรน capture ตัว `train` หยุดเองและตัว `eval` เริ่มจับเอง · ถ้า train ล้ม (`&&` ไม่รัน eval) แก้แล้วสั่ง `rent.sh train` ใหม่
 
 ## 4 · serve + C1 (เว็บบนเครื่องเราต่อ GPU)
 
@@ -141,7 +142,7 @@ cd hw/app/e2e; node gpu-scenes.mjs failover --hidden $HOME\hw-hidden-a\hidden_ev
 
 1. เว็บส่งงานต่อเนื่อง (คิว 40–70 รายการ) · NGINX แยก pool ของเว็บ (`yolo_web`) จาก loadgen (`yolo`) → เว็บลองทุก 82xx เองหลังหยุด
 2. วินาทีที่ 30 `cluster.sh stop-gpu 1` (kill -9 ทุก process 82xx) · 90 วินาที · N_f จาก c3
-3. สคริปต์ตัด GIF วินาทีที่ 25–45 · exit 1 ถ้า 82xx ไม่ `down` ครบ 4 แถวภายในวินาทีที่ 45 หรือ 81xx ไม่ up/ตัวนับไม่โต → อัดใหม่ได้ด้วย `rent.sh failover` รอบใหม่ (หลังเปิด GPU 1 กลับด้วย `rent.sh serve`)
+3. สคริปต์ตัด GIF วินาทีที่ 25–45 · exit 1 ถ้า 82xx ไม่ `down` ครบ 4 แถวภายในวินาทีที่ 45 หรือ 81xx ไม่ up/ตัวนับไม่โต → อัดใหม่ได้ด้วยการรันสคริปต์อีกครั้ง (หลังเปิด GPU 1 กลับด้วย `rent.sh serve`) · README ให้ `hw_checker` ใช้**รอบแรก**: รอบแรกเป็นเจ้าของ `failover_timeline.json` และ `summary.json` เสมอ ส่วนรอบซ้ำเขียน `failover_timeline.rerun-<t0>.json` แยก ไม่ทับ (ใช้แค่อัด GIF ใหม่)
 
 ## 6 · teardown (ขั้นที่ 7)
 
@@ -174,5 +175,10 @@ kill $(cat ~/recorder.pid); tail -f ~/recorder.log   # รอ final_push=ok
 | R-1 | `gpu-failover.gif` ไม่ผ่าน: เดิมเว็บกับ loadgen ใช้ `upstream yolo` ร่วมกัน · loadgen ส่งคำขอมากกว่าเว็บหลายร้อยเท่าจึงเป็นฝ่ายเจอ 82xx ที่ตายก่อน NGINX พัก 82xx ให้ทั้ง pool → คำขอของเว็บไม่ไปที่ 82xx อีก → แถว 82xx ไม่ได้ `down` จากความล้มเหลว และต้องรอเงียบ 30 วินาที (สเปก) | ✅ แก้แล้ว: `upstream yolo_web` แยกให้เว็บ (เลือกด้วย header `X-Item-Name` ที่มีแต่เว็บส่ง · DESIGN 5.4) · ซ้อมเทียบ: แบบเดิม 82xx ยัง `up` ทั้ง 4 แถวถึงวินาทีที่ 48 → แบบใหม่ `down` ครบที่วินาทีที่ 33.4 · loadgen errors=0 |
 | R-2 | สลับ c1 → c2 → c3 ไม่ได้จริง: `nginx -s reload -c <ไฟล์ใหม่>` ทำให้ master อ่านไฟล์**เดิม**ซ้ำ | ✅ `rent.sh nginx_use` ปิด master เดิม (QUIT · รอจนออกจริง · zombie นับว่าตาย) แล้วเปิดด้วย conf ใหม่ · ซ้อมแล้ว master ใช้ไฟล์ตามแบบทุกครั้ง |
 | R-3 | วินาทีที่ 0 ของ GIF ไม่ตรงกับ loadgen | ✅ `loadgen.py failover` พิมพ์ `t0=` ทันทีที่เริ่ม · `gpu-scenes.mjs` อ่านบรรทัดนี้แล้วตัด 25–45 |
-| R-4 | ต้องมี repo + `evidence-live` ก่อนเปิด recorder | ⏳ รอผู้สอบสร้าง repo (ส่วนที่ 0 ข้อ 1–3) |
-| R-5 | เครื่องเรายังไม่มี Python · ffmpeg · vastai · gh · ssh key · `npm ci` ของ dashboard/e2e · storage state | ⏳ ทำตามส่วนที่ 0 ก่อนวันเช่า แล้วรัน `--dry-run` ทั้ง 2 สคริปต์ให้ผ่าน |
+| R-4 | ต้องมี repo + `evidence-live` ก่อนเปิด recorder | ✅ สร้างและ push แล้ว 2026-12-18 (`nghubly/cwn-id11-track-a`) |
+| R-5 | เครื่องเรายังไม่มี Python · ffmpeg · vastai · gh · ssh key · `npm ci` ของ dashboard/e2e · storage state | ✅ ติดตั้งครบ · vastai ต่อ API ได้ · ⏳ เหลือ storage state ของ Vast.ai (ส่วนที่ 0) |
+| R-6 | ภาพ timelapse อยู่นอกช่วง (K15) · ช่วง `train` ยาวเกิน 60 นาทีเพราะ PHASE ค้างเป็น train จนสั่ง `rent.sh eval` (K5) | ✅ `capture.mjs` อ่าน PHASE จาก feed `/api/state`: รอก่อนเริ่ม · หยุดเองเมื่อเปลี่ยน · `rent.sh train` เขียน PHASE=eval ทันทีที่เทรนจบ |
+| R-7 | ภาพ timelapse รวมเกิน 30 MB (คุมแค่ 150 KB ต่อภาพ) | ✅ ลด quality จนภาพละ ≤ 100 KB (~270 ภาพ ≤ 27 MB) · เตือนเมื่อรวมเกิน 30 MB |
+| R-8 | `results/train/data.yaml` เป็นสำเนา yaml ของ Roboflow ที่ใช้ `../train/images` → เทรนจากโฟลเดอร์ใหม่หาภาพไม่เจอ | ✅ `prepare_data.py` เขียน yaml ที่แปลง path เป็นแบบเต็มแล้ว (ไม่มี `test`) · เทสต์ `test_prepare_data_writes_split_card_yaml` โหลดซ้ำได้ภาพครบ |
+| R-9 | อัด failover ซ้ำแล้ว timeline เป็นของรอบหลัง แต่ `hw_checker` ใช้รอบแรก | ✅ รอบแรกเป็นเจ้าของ `failover_timeline.json` · รอบซ้ำเขียน `.rerun-<t0>.json` · summarize นับเฉพาะ run ของ timeline |
+| R-10 | GIF รวมเกิน 90 MB (Test Case + bughunt 82.4 MB แล้ว) | ✅ `gpu-scenes.mjs` อัด GIF ฉาก GPU ไฟล์ละ ≤ 2.4 MB (`make_gifs.py --max-kb`) → รวม ≤ 89.6 MB |

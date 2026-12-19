@@ -87,7 +87,9 @@ def config_summary(raw: list[dict[str, Any]], config: str, slo_ms: float = SLO_P
 
 
 def failover_summary(raw: list[dict[str, Any]], timeline: dict[str, Any]) -> dict[str, Any]:
-    recs = [r for r in raw if r["config"] == "failover"]
+    # README: the first run counts and owns failover_timeline.json (a re-run writes .rerun-<t0>.json)
+    run, n = timeline.get("run", 1), timeline["n_users"]
+    recs = [r for r in raw if r["config"] == "failover" and r["n"] == n and r.get("run", 1) == run]
     t0 = parse_utc(timeline["t0_utc"])
     stop = parse_utc(timeline["stop_utc"])
     windows = {"errors_0_30": 0, "errors_30_40": 0, "errors_40_90": 0}

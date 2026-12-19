@@ -1,6 +1,6 @@
 # System Design · CoolerCheck (ข้อ 10 · แทร็ก A)
 
-**ป้ายเครื่อง:** `hw-11a-<nonce6>` · **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) · [USER-STORIES.md](USER-STORIES.md) · [PROBLEM.md](PROBLEM.md)
+**ป้ายเครื่อง:** `hw-11a-lkohsv` · **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) · [USER-STORIES.md](USER-STORIES.md) · [PROBLEM.md](PROBLEM.md)
 
 ระบบมี 2 ฝั่งคุยกันด้วย HTTP โดยตรง ไม่มีโบรกเกอร์ข้อความ: **เครื่องเรา** (เว็บ · PostgreSQL · Dispatcher) และ **เครื่องที่เช่า 1 โหนด × 2 GPU** (NGINX · FastAPI + YOLO11s) · เครื่องที่เช่าเรียกกลับมาไม่ได้ Dispatcher จึงเป็นฝ่ายเรียกเสมอ · กติกาสถานะคิดที่เว็บด้วยโค้ดชุดเดียวทั้ง 2 โหมด
 
@@ -230,7 +230,7 @@ stateDiagram-v2
 ### 5.4 NGINX
 
 ```nginx
-log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-11a-<nonce6>';
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-11a-lkohsv';
 upstream yolo {
     zone yolo 256k;                 # ให้ทุก worker นับ connection ร่วมกัน ไม่งั้น least_conn ไม่กระจาย
     least_conn;
@@ -333,7 +333,7 @@ docker compose up -d --build
 ```
 
 - `GET http://127.0.0.1:3430/api/health` ตอบ 200 `{"status":"ok"}` ภายใน 600 วินาที โดยไม่ต้องแก้ไฟล์ใด (เว็บรัน migration และ seed บัญชีเองตอนเริ่ม)
-- `.env.example`: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-11a-<nonce6>` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=mock-key` · `DISPATCH_CONCURRENCY=8`
+- `.env.example`: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-11a-lkohsv` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=mock-key` · `DISPATCH_CONCURRENCY=8`
 - service ใน `docker-compose.yml`: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`
 - NGINX โหมดจำลอง: `least_conn` + failover + `log_format hw` · เขียนล็อกที่ `hw/app/logs/nginx_access.log` (bind mount)
 - ชุด 30 ภาพได้สถานะสุดท้ายครบภายใน 60 วินาที (`MOCK_DELAY_MS=200` · 8 worker → ราว 1 วินาที)

@@ -123,7 +123,9 @@ def main(argv: list[str] | None = None) -> int:
         k6 = f"ผ่าน · sha256 ของภาพ train + val ({len(split['train']) + len(split['val']):,} ภาพ) ไม่ตรงกับ `manifest.csv` ของชุดวัดผลลับเลย"
 
     write_json(out / "split.json", split)
-    shutil.copy2(data["source_yaml"], out / "data.yaml")
+    # the resolved copy (absolute train/val, no `test` key), not Roboflow's own file: its relative
+    # '../train/images' would point nowhere from results/train/, and rent.sh trains from this file
+    shutil.copy2(data["yaml"], out / "data.yaml")
     stats = {"train": describe(data["train_imgs"], data["brand_idx"]), "val": describe(data["val_imgs"], data["brand_idx"])}
     (out / "DATA-CARD.md").write_text(data_card(stats, data["source_yaml"], k6), encoding="utf-8")
     log(f"split.json train={len(split['train'])} val={len(split['val'])} · DATA-CARD.md · data.yaml → {out}")

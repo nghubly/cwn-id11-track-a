@@ -2,7 +2,7 @@
 
 **ระบบ:** CoolerCheck — นับขวด `cola` · `fanta` · `sprite` จากภาพกล้องในตู้แช่ แล้วแปลงเป็นสถานะ
 **แทร็ก:** A (YOLO11s Fine-tune · FastAPI Micro-batching · NGINX `least_conn` บน 1 โหนด × 2 GPU)
-**เลขผู้สอบ:** 11 · **ป้ายเครื่อง (`tag`):** `hw-11a-<nonce6>` · **SEED:** คำนวณจาก nonce ตามสูตรโจทย์กลาง (เติมเมื่อได้ nonce วัน T0)
+**เลขผู้สอบ:** 11 · **ป้ายเครื่อง (`tag`):** `hw-11a-lkohsv` · **SEED:** 1380633021 (จาก nonce `lkohsvbv7q6s` ตามสูตรโจทย์กลาง)
 **อ้างอิง:** [USER-STORIES.md](USER-STORIES.md) · [PROBLEM.md](PROBLEM.md) · README.md ของโจทย์กลาง
 
 ---
@@ -71,7 +71,7 @@
 | **NFR-03** | Failover | ระบบแบบที่ 3 หยุด process กลุ่ม GPU 1 ทั้งหมดที่วินาทีที่ 30 ของการทดสอบ 90 วินาที (N_f = max(1, ⌊ความจุ c3 × 0.5⌋)) → **error ในช่วง [40, 90) = 0** · โหมดจำลอง `docker compose stop mock-ai-1` รอ 10 วินาที ส่ง 20 ภาพ → ไม่มี `ERROR` ครบ 20 |
 | **NFR-04** | เวลาเปิดระบบ | 3 คำสั่ง (`cd hw/app` · `cp .env.example .env` · `docker compose up -d --build`) แล้ว `/api/health` ตอบ 200 ภายใน **600 วินาที** · ชุด 30 ภาพในโหมดจำลองได้สถานะสุดท้ายครบภายใน **60 วินาที** |
 | **NFR-05** | ความปลอดภัย | ทุกคำขอ Dispatcher → NGINX มี `Authorization: Bearer <AI_API_KEY>` (ไม่มี → 401) · ไม่มี key · token · `.env` · storage state ใน repository ทุก branch · ภาพและวิดีโอเบลออีเมล ยอดเงิน API key · session `HttpOnly` + `SameSite=Lax` · API ทดสอบเปิดเมื่อ `ENABLE_TEST_API=1` และต้องมี `X-Test-Key` |
-| **NFR-06** | ความถูกต้องและร่องรอย | Outbox ใช้ `FOR UPDATE SKIP LOCKED` และ lock แถว `dispatch_state` กัน race ของ G4 · G6 · `overrides` เพิ่มอย่างเดียว · `request_id` และ `x_upstream` อ่านจาก header ของ NGINX ไม่สร้างเอง · ล็อก NGINX ใช้ `log_format hw` ป้าย `hw-11a-<nonce6>` |
+| **NFR-06** | ความถูกต้องและร่องรอย | Outbox ใช้ `FOR UPDATE SKIP LOCKED` และ lock แถว `dispatch_state` กัน race ของ G4 · G6 · `overrides` เพิ่มอย่างเดียว · `request_id` และ `x_upstream` อ่านจาก header ของ NGINX ไม่สร้างเอง · ล็อก NGINX ใช้ `log_format hw` ป้าย `hw-11a-lkohsv` |
 | **NFR-07** | ทำซ้ำได้และไม่รั่ว | ใช้ `SEED` จาก nonce กับทุกไลบรารี · ไม่ใช้ Test Set (216 ภาพ) หรือชุดวัดผลลับในการเทรน เลือก checkpoint หรือเลือก `conf_threshold` · ช่วง `train` **≤ 60 นาที** · ≥ 10 epoch |
 | **NFR-08** | ทดสอบได้ | ทุกหน้ามี `data-testid` และ `data-*` ครบตาม DESIGN ส่วน 7 · กติกาอยู่ไฟล์เดียว `web/lib/rules.ts` · `/results` แสดง ≥ 300 แถวในหน้าเดียว |
 

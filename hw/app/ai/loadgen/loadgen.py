@@ -246,10 +246,19 @@ def cmd_failover(args: argparse.Namespace, items: dict[str, bytes], order: list[
         subprocess.run(args.restart_cmd, shell=True, check=False)
     timeline = {"tag": args.tag, "t0_utc": iso_utc(t0), "stop_utc": iso_utc(marks["stop"]),
                 "restart_utc": iso_utc(marks["restart"]) if marks["restart"] else None,
-                "stopped_upstreams": args.stopped, "n_users": n}
-    args.timeline.write_text(json.dumps(timeline, indent=2) + "\n", encoding="utf-8")
+                "stopped_upstreams": args.stopped, "n_users": n, "run": base["run"]}
+    out = timeline_path(args.timeline, t0)
+    out.write_text(json.dumps(timeline, indent=2) + "\n", encoding="utf-8")
     errs = sum(1 for r in sink.take() if r["error"])
-    print(f"failover n={n} errors={errs} · timeline → {args.timeline}", flush=True)
+    print(f"failover n={n} run={base['run']} errors={errs} · timeline → {out}", flush=True)
+
+
+def timeline_path(path: Path, t0: float) -> Path:
+    """README: hw_checker uses the FIRST run → the first failover owns failover_timeline.json; a re-run
+    (e.g. to record the GIF again) goes to failover_timeline.rerun-<t0>.json and never overwrites it."""
+    if not path.exists():
+        return path
+    return path.with_name(f"{path.stem}.rerun-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime(t0))}{path.suffix}")
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:

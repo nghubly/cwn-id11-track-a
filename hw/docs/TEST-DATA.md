@@ -1,6 +1,6 @@
 # Test Data · CoolerCheck (ข้อ 10 · แทร็ก A)
 
-**ป้ายเครื่อง:** `hw-11a-<nonce6>` · **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) ส่วน 2 · [PROBLEM.md](PROBLEM.md) ส่วน 5 และ 9
+**ป้ายเครื่อง:** `hw-11a-lkohsv` · **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) ส่วน 2 · [PROBLEM.md](PROBLEM.md) ส่วน 5 และ 9
 **จุดประสงค์:** ข้อมูลทดสอบที่รู้ผลล่วงหน้า ครบค่าขอบของ R1–R4 · G7 · โหมดจำลอง และ G1–G12 สำหรับ `AI_MODE=mock` · ใช้ทั้ง Playwright (ระยะ D) และ unit test ของ `lib/rules.ts`
 
 ---
@@ -158,7 +158,7 @@ date,unit,total,ok,warn,alert,invalid,error,ok_rate
 
 | รหัส | ขั้นตอน | ผล |
 |---|---|---|
-| TC-NGX-1 | ส่ง 30 ภาพ `a8_f8_s8_<i>` | `upstream-row` 2 แถว `data-count` > 0 ทั้งคู่ · `hw/app/logs/nginx_access.log` มี 2 ที่อยู่ upstream และป้าย `hw-11a-<nonce6>` (V15) |
+| TC-NGX-1 | ส่ง 30 ภาพ `a8_f8_s8_<i>` | `upstream-row` 2 แถว `data-count` > 0 ทั้งคู่ · `hw/app/logs/nginx_access.log` มี 2 ที่อยู่ upstream และป้าย `hw-11a-lkohsv` (V15) |
 | TC-NGX-2 | `docker compose stop mock-ai-1` → รอ 10 วินาที → ส่ง 20 ภาพ | ครบ 20 ไม่มี `ERROR` · `upstream-row` ของ mock-ai-1 `data-state="down"` (V16) |
 | TC-NGX-3 | `docker compose exec web curl -s -o /dev/null -w "%{http_code}" -X POST http://nginx:8080/v1/detect` (ไม่ใส่ `Authorization` · nginx ไม่เปิดพอร์ตออก host) | 401 |
 | TC-NGX-4 | `X-Request-Id` ใน `data-request-id` | ตรงกับคอลัมน์แรกในล็อกแบบ 1 : 1 |

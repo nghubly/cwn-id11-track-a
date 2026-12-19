@@ -179,7 +179,9 @@ async function finish(o, rec, name, ss, t) {
   fs.copyFileSync(await video.path(), webm);
   if (!o.gif) return { webm };
   const gif = path.join(o.outDir, `${name}.gif`);
-  const args = [o.makeGifs, "--one", webm, gif, ...(ss != null ? ["--ss", ss.toFixed(2)] : []), ...(t != null ? ["--t", t.toFixed(2)] : [])];
+  // GIF total cap 90 MB: Test Case GIFs + bughunt already ~82.4 MB → each of the 3 GPU scenes ≤ 2.4 MB
+  const args = [o.makeGifs, "--one", webm, gif, "--max-kb", "2400",
+    ...(ss != null ? ["--ss", ss.toFixed(2)] : []), ...(t != null ? ["--t", t.toFixed(2)] : [])];
   const r = spawnSync(o.python, args, { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`make_gifs failed (${r.status}): ${r.stderr || r.stdout || r.error}`);
   log(`GIF ${r.stdout.trim()}`);

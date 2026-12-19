@@ -72,6 +72,7 @@ case "${1:-}" in
     pgrep -f "dashboard/feed.py" >/dev/null || nohup "$PY" "$APP/dashboard/feed.py" --hw "$HW" --evidence "$HOME/evidence" > "$HW/feed.log" 2>&1 &
     "$PY" "$APP/ai/train/train.py" --data "$R/train/data.yaml" --results-dir "$R" \
       --epochs "$EPOCHS" --imgsz "$IMGSZ" --batch "$BATCH" --time-budget-min "$BUDGET_MIN" --device 0
+    phase eval   # K5: close the train phase (≤ 60 min) now, not when `rent.sh eval` is typed later
     ls -la "$R/train/weights"
     ;;
   eval)

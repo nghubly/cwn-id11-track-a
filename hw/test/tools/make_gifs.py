@@ -6,7 +6,7 @@
 
 Per test: its session videos + the result card, joined in order, sped up to fit <= 20 s, 10 fps, 960 px wide,
 96-colour palette without dithering (UI screens are flat colours; dithering turns VP8 noise into GIF bytes).
-Every frame is kept (no frame dropping, so short status changes stay visible). Over 3 MB → 64, then 32 colours.
+Every frame is kept (no frame dropping, so short status changes stay visible). Over 3 MB → 64, 32, then 16 colours.
 A test whose title holds several TC ids writes the same GIF under each id; an id already written by a test
 where it is the first id is not overwritten (a later test that only mentions it does not win).
 ffmpeg: $FFMPEG, else imageio-ffmpeg's bundled binary, else `ffmpeg` on PATH.
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 MAX_S, MAX_BYTES, TOTAL_MAX = 20.0, 3 * 1024 * 1024, 90 * 1024 * 1024
-FPS, COLOURS = 10, (96, 64, 32)
+FPS, COLOURS = 10, (96, 64, 32, 16)
 
 
 def ffmpeg_exe() -> str:
@@ -52,7 +52,8 @@ def duration(ff: str, video: str) -> float:
     return t
 
 
-def build(ff: str, videos: list[str], out: Path, ss: float | None = None, t: float | None = None) -> tuple[int, float]:
+def build(ff: str, videos: list[str], out: Path, ss: float | None = None, t: float | None = None,
+          max_bytes: int = MAX_BYTES) -> tuple[int, float]:
     """ss / t cut every input to [ss, ss + t) seconds (used with one video)."""
     cut = (["-ss", f"{ss:.3f}"] if ss is not None else []) + (["-t", f"{t:.3f}"] if t is not None else [])
     total = 0.0
@@ -68,7 +69,7 @@ def build(ff: str, videos: list[str], out: Path, ss: float | None = None, t: flo
                  f"setpts=PTS*{speed:.5f},fps={FPS},scale=960:-1:flags=lanczos,split[a][b];"
                  f"[a]palettegen=max_colors={colors}:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle")
         subprocess.run([ff, "-y", "-loglevel", "error", *inputs, "-filter_complex", chain, "-loop", "0", str(out)], check=True)
-        if out.stat().st_size <= MAX_BYTES:
+        if out.stat().st_size <= max_bytes:
             break
     return out.stat().st_size, total * speed
 
@@ -80,12 +81,15 @@ def main_one(argv: list[str]) -> int:
     ap.add_argument("out")
     ap.add_argument("--ss", type=float)
     ap.add_argument("--t", type=float)
+    ap.add_argument("--max-kb", type=int, default=MAX_BYTES // 1024,
+                    help="tighter cap than 3 MB when the 90 MB total is close")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    size, secs = build(ffmpeg_exe(), [a.video], out, a.ss, a.t)
+    cap = min(a.max_kb * 1024, MAX_BYTES)
+    size, secs = build(ffmpeg_exe(), [a.video], out, a.ss, a.t, cap)
     print(f"{out.name}\t{size / 1024:.0f} KB\t{secs:.1f} s")
-    return 0 if size <= MAX_BYTES else 1
+    return 0 if size <= cap else 1
 
 
 def main() -> int:
