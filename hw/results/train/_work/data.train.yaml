@@ -1,0 +1,8 @@
+path: /root/datasets/soda-bottles-4
+train: /root/datasets/soda-bottles-4/train/images
+val: /root/datasets/soda-bottles-4/valid/images
+nc: 3
+names:
+  0: coca-cola
+  1: fanta
+  2: sprite

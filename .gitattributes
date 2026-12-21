@@ -8,3 +8,5 @@
 *.pt binary
 *.gz binary
 *.zip binary
+# ไฟล์ผลจากเครื่องเช่าต้องตรงไบต์กับ sha256 ใน heartbeat (README: ห้ามแก้ไฟล์ผล) → ไม่แปลงปลายบรรทัด
+hw/results/** -text
