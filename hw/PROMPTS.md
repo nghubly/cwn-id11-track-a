@@ -37,3 +37,14 @@
 3. D3: ส่งแผนให้ Codex CLI บัญชี `cyolo1` ตรวจไขว้ผ่าน `team.py run --workers cyolo1 --run-id coolercheck-d3-20261215` (prompt: ตรวจ 4 เกณฑ์ของ D3 + หาจุดอ่อนพร้อมระดับความรุนแรง · เขียนผลภาษาไทยลง `test/PLAN-REVIEW-codex.md`) → แก้ R-01 – R-04 ทุกข้อ → 93 ข้อ · `test/PLAN-REVIEW.md`
 4. D4: เพิ่มเทสต์ให้ครบทุก TC + อัดวิดีโอ (`E2E_VIDEO_DIR`) → `test/tools/make_gifs.py` → `evidence/gif/` · `test/tools/results_table.py` → `test/TEST-REPORT.md` · รอบแรก TC-UX-2 ไม่ผ่าน (เว็บผิด) → แก้ `web/app/report/ExportCsvLink.tsx` แล้วรันซ้ำ
 5. D5: รันชุดเดียวกันด้วย `BUG_MODE=1` ก่อนเปิด `BUGS-SECRET.md` → `test/BUG-HUNT.md` · `test/evidence/bughunt/`
+
+## วันเช่าเครื่อง · ระยะ M · C · E (2026-12-21)
+
+1. "มีงบจำกัดที่ $3 เท่านั้นช่วยบริหารให้พอสำหรับการทำแทร็ก A และ B" · "หาเครื่องของ A" → ค้น offer RTX 3090 × 2 ≤ $0.56/ชม. · เลือก 63945889 ($0.516/ชม. · disk 40 GB)
+2. "เช่าเครื่อง 63945889 ของข้อ A เลย" → `vastai create instance` (ป้าย `hw-11a-lkohsv`) · `rent.sh check` · `setup` · recorder · `vast_instance_start.json` (ลบค่าลับ) · `rent.sh train` + capture dashboard
+3. "ตอนนี้ train เป็นยังไงบ้าง ติดอะไรไหม" → แก้ `train.py` 2 จุดสำหรับ ultralytics 8.4 (`loss_items` เป็น dict · `select_on_val` CUDA OOM → แบ่ง predict เป็นชุด) · รัน `--select-only` · แก้ nginx `map_hash_bucket_size 128` (Bearer key 48 ตัวยาวเกิน bucket) · `rent.sh eval` · `serve`
+4. "ใส่แล้ว" (AI_API_KEY ใน `.env` เครื่องเรา) → `gpu-scenes.mjs e2e` · `rent.sh load` · `gpu-scenes.mjs load` · `gpu-scenes.mjs failover` · `timelapse` · `teardown` · recorder `final_push=ok` · `scp` ผลกลับ
+5. "ลบเครื่องเลย" → `vastai destroy instance` · `instances_empty.txt` · `backcheck.mjs` (แก้ให้ซ่อนกล่องคุกกี้โดยไม่ให้ความยินยอม และกรอบแถว instance ครอบทั้งแถวให้ยอดอ่านได้) · ผู้ส่งงานดู `vast_backcheck.mp4` ทั้งไฟล์ก่อน push `evidence-live`
+6. "เขียนรายงานต่อ" → `compare.py` · คำนวณ `summary.json` ซ้ำจาก `loadgen_raw.jsonl` (0 จุดต่าง) · `SERVING.md` อ้าง heartbeat (GPU util) · `E2E.md` · `cost.md` · บีบ `loadgen_raw.jsonl` (79 MB) เป็น `.gz`
+7. "COMPARE ข้อ 2 ให้หน่อย" → เปิดภาพชุดลับ 21 id ที่ trained กับ baseline ให้สถานะต่างกัน (วาดกรอบที่โมเดลทำนายบนสำเนาภาพนอก repo) · นับด้วยตา · ลงเฉพาะ 5 รายการที่มั่นใจว่าผิด
+8. "เติม DELIVERY.md ของข้อ A และตรวจไฟล์อื่นด้วย … Commit รายงาน ผลรัน และโค้ดที่แก้ลง main" → `DELIVERY.md` · `PROMPTS.md`

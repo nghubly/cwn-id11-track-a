@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "images": 486,
+    "errors": 0,
+    "status_agreement": 85.6,
+    "wape_cola": 9.3,
+    "wape_fanta": 5.7,
+    "wape_sprite": 11.1,
+    "wape_total": 6.6
+  },
+  "trained": {
+    "images": 486,
+    "errors": 0,
+    "status_agreement": 96.1,
+    "wape_cola": 6.4,
+    "wape_fanta": 4.3,
+    "wape_sprite": 4.7,
+    "wape_total": 4.6
+  }
+}

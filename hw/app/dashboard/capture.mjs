@@ -15,6 +15,7 @@ import { mkdirSync, statSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
+import { HIDE_COOKIE_BANNER_JS } from './vast-redact.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const run = promisify(execFile);
@@ -53,6 +54,7 @@ async function shotVast(vast) {
   try {
     await vast.goto('https://cloud.vast.ai/instances/', { waitUntil: 'domcontentloaded', timeout: 15000 });
     await vast.waitForTimeout(3000);
+    await vast.evaluate(HIDE_COOKIE_BANNER_JS);  // it covers the instance row (label · GPUs · uptime)
     await vast.evaluate(BLUR_JS);
     await vast.screenshot({ path: join(HERE, 'vast.jpg'), type: 'jpeg', quality: 70 });
   } catch (e) {

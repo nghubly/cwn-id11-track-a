@@ -123,3 +123,14 @@ export const REDACT_FN = ({ blur, extraSelectors }) => {
   document.documentElement.appendChild(layer);
   return rects.length;
 };
+
+// Hide (not answer) the cookie-consent box: no consent is given, it is only taken out of the picture.
+export const HIDE_COOKIE_BANNER_JS = () => {
+  for (const el of document.querySelectorAll('[class*="osano-cm-window"], [class*="osano-cm-dialog"]')) el.style.display = 'none';
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.children.length || !/this website utilizes technologies such as cookies/i.test(el.textContent || '')) continue;
+    let box = el;   // climb to the fixed/sticky box that holds the text
+    while (box.parentElement && !['fixed', 'sticky'].includes(getComputedStyle(box).position)) box = box.parentElement;
+    if (box !== document.body && box !== document.documentElement) box.style.display = 'none';
+  }
+};

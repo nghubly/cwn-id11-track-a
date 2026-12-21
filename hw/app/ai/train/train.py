@@ -408,12 +408,14 @@ def select_on_val(weights: Path, data: dict, imgsz_list: list[int], grid: list[f
     per = {}
     for s in imgsz_list:
         t = time.time()
-        dets = []
-        for r in model.predict(source=[str(p) for p in data["val_imgs"]], imgsz=s, conf=min(grid) * 0.5,
-                               device=device, batch=batch, stream=True, verbose=False, max_det=300):
-            cls = r.boxes.cls.int().tolist() if r.boxes is not None else []
-            cf = r.boxes.conf.tolist() if r.boxes is not None else []
-            dets.append([(m_brand[c], f) for c, f in zip(cls, cf) if c in m_brand])
+        dets, paths = [], [str(p) for p in data["val_imgs"]]
+        # chunk the list ourselves: ultralytics 8.4 runs a list source as ONE batch (486 × 1024² → CUDA OOM)
+        for i in range(0, len(paths), batch):
+            for r in model.predict(source=paths[i:i + batch], imgsz=s, conf=min(grid) * 0.5,
+                                   device=device, batch=batch, stream=True, verbose=False, max_det=300):
+                cls = r.boxes.cls.int().tolist() if r.boxes is not None else []
+                cf = r.boxes.conf.tolist() if r.boxes is not None else []
+                dets.append([(m_brand[c], f) for c, f in zip(cls, cf) if c in m_brand])
         per[s] = dets
         log(f"select: predicted {len(dets)} val images at imgsz={s} in {time.time() - t:.0f}s")
     best, table = sweep(per, gts, grid)
@@ -538,13 +540,20 @@ def run_training(args, seed: int, tag: str, out_dir: Path, work_dir: Path, t0: f
         g = tr.optimizer.param_groups
         return float(g[1]["lr"] if len(g) > 1 else g[0]["lr"])  # group 1 = conv weights (with decay)
 
+    def loss_total(items) -> float:
+        """Sum of the batch loss parts: a tensor (ultralytics 8.3) or a dict of name → tensor (8.4+)."""
+        if items is None:
+            return float("nan")
+        parts = items.values() if isinstance(items, dict) else [items]
+        return float(sum(float(torch.as_tensor(p).sum().item()) for p in parts))
+
     def on_train_start(tr):
         planner.start_fit(time.time())
         orig = tr.optimizer_step
 
         def optimizer_step_logged():
             orig()
-            cur = float(tr.loss_items.sum().item()) if tr.loss_items is not None else float("nan")
+            cur = loss_total(tr.loss_items)
             losses = st["pending"] + [cur]
             st["pending"], st["stepped"] = [], True
             st["step"] += 1
@@ -559,7 +568,7 @@ def run_training(args, seed: int, tag: str, out_dir: Path, work_dir: Path, t0: f
         if st["stepped"]:
             st["stepped"] = False
         elif tr.loss_items is not None:  # gradient-accumulation batch without an optimizer step
-            st["pending"].append(float(tr.loss_items.sum().item()))
+            st["pending"].append(loss_total(tr.loss_items))
 
     def on_train_epoch_end(tr):
         st["val_t0"] = time.time()
